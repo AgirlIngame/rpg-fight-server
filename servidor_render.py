@@ -330,9 +330,8 @@ async def cliente(ws):
                 )
 
 
-    except websockets.ConnectionClosed:
-
-        pass
+    except websockets.ConnectionClosed as erro:
+        print(f"Cliente desconectado | código={getattr(erro, 'code', 'desconhecido')} | motivo={getattr(erro, 'reason', '') or 'sem motivo'}")
 
 
     finally:
@@ -393,7 +392,10 @@ async def main():
     async with websockets.serve(
         cliente,
         "0.0.0.0",
-        porta
+        porta,
+        ping_interval=20,
+        ping_timeout=60,
+        close_timeout=10
     ):
 
         await asyncio.Future()
